@@ -1,4 +1,5 @@
 ﻿using System.Diagnostics.CodeAnalysis;
+using JetBrains.Annotations;
 
 namespace EasyAssertions;
 
@@ -11,7 +12,7 @@ public static class TreeAssertions
     /// Asserts that two trees have the same structure and values.
     /// Values are compared using the default equality comparer.
     /// </summary>
-    public static Actual<IEnumerable<TActual>> ShouldMatch<TActual, TExpected>([NotNull] this IEnumerable<TActual>? actualRootNodes, IEnumerable<TestNode<TExpected>> expectedRootNodes, Func<TActual, IEnumerable<TActual>> getChildren, string? message = null)
+    public static Actual<IEnumerable<TActual>> ShouldMatch<TActual, TExpected>([NotNull] this IEnumerable<TActual>? actualRootNodes, IEnumerable<TestNode<TExpected>> expectedRootNodes, [InstantHandle] Func<TActual, IEnumerable<TActual>> getChildren, string? message = null)
         where TExpected : TActual
     {
         if (expectedRootNodes == null) throw new ArgumentNullException(nameof(expectedRootNodes));
@@ -33,7 +34,7 @@ public static class TreeAssertions
     /// Asserts that two trees have the same structure and values.
     /// Values are compared using the default equality comparer.
     /// </summary>
-    public static Actual<IEnumerable<TActual>> ShouldMatch<TActual, TExpected>([NotNull] this IEnumerable<TActual>? actualRootNodes, IEnumerable<TestNode<TExpected>> expectedRootNodes, Func<TActual, IEnumerable<TActual>> getChildren, Func<TActual, TExpected, bool> predicate, string? message = null)
+    public static Actual<IEnumerable<TActual>> ShouldMatch<TActual, TExpected>([NotNull] this IEnumerable<TActual>? actualRootNodes, IEnumerable<TestNode<TExpected>> expectedRootNodes, [InstantHandle] Func<TActual, IEnumerable<TActual>> getChildren, [InstantHandle] Func<TActual, TExpected, bool> predicate, string? message = null)
         where TExpected : TActual
     {
         if (expectedRootNodes == null) throw new ArgumentNullException(nameof(expectedRootNodes));

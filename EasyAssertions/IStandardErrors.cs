@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Linq.Expressions;
 using System.Text.RegularExpressions;
+using JetBrains.Annotations;
 
 namespace EasyAssertions;
 
@@ -42,7 +43,7 @@ public interface IStandardErrors
     /// <summary>
     /// Sequences should match, but didn't.
     /// </summary>
-    Exception DoNotMatch<TActual, TExpected>(IEnumerable<TExpected> expected, IEnumerable<TActual> actual, Func<TActual, TExpected, bool> predicate, string? message = null);
+    Exception DoNotMatch<TActual, TExpected>(IEnumerable<TExpected> expected, IEnumerable<TActual> actual, [InstantHandle] Func<TActual, TExpected, bool> predicate, string? message = null);
 
     /// <summary>
     /// Sequence should contain a particular item, but didn't.
@@ -52,7 +53,7 @@ public interface IStandardErrors
     /// <summary>
     /// Sequence should contain all the items in another sequence, but didn't.
     /// </summary>
-    Exception DoesNotContainItems<TActual, TExpected>(IEnumerable<TExpected> expected, IEnumerable<TActual> actual, Func<TActual, TExpected, bool> predicate, string? message = null);
+    Exception DoesNotContainItems<TActual, TExpected>(IEnumerable<TExpected> expected, IEnumerable<TActual> actual, [InstantHandle] Func<TActual, TExpected, bool> predicate, string? message = null);
 
     /// <summary>
     /// Sequence should not contain a particular item, but did.
@@ -73,12 +74,12 @@ public interface IStandardErrors
     /// Sequence should only contain the items in another sequence,
     /// but was missing at least one item, or had extra items.
     /// </summary>
-    Exception DoesNotOnlyContain<TActual, TExpected>(IEnumerable<TExpected> expected, IEnumerable<TActual> actual, Func<TActual, TExpected, bool> predicate, string? message = null);
+    Exception DoesNotOnlyContain<TActual, TExpected>(IEnumerable<TExpected> expected, IEnumerable<TActual> actual, [InstantHandle] Func<TActual, TExpected, bool> predicate, string? message = null);
 
     /// <summary>
     /// Sequence should be a subset of another sequence, but wasn't.
     /// </summary>
-    Exception ContainsExtraItem<TActual, TExpected>(IEnumerable<TExpected> expectedSuperset, IEnumerable<TActual> actual, Func<TActual, TExpected, bool> predicate, string? message = null);
+    Exception ContainsExtraItem<TActual, TExpected>(IEnumerable<TExpected> expectedSuperset, IEnumerable<TActual> actual, [InstantHandle] Func<TActual, TExpected, bool> predicate, string? message = null);
 
     /// <summary>
     /// Sequence should have had a distinct set of items, but it had duplicates.
@@ -93,17 +94,17 @@ public interface IStandardErrors
     /// <summary>
     /// Sequence should start with a particular sub-sequence, but didn't.
     /// </summary>
-    Exception DoesNotStartWith<TActual, TExpected>(IEnumerable<TExpected> expected, IEnumerable<TActual> actual, Func<TActual, TExpected, bool> predicate, string? message = null);
+    Exception DoesNotStartWith<TActual, TExpected>(IEnumerable<TExpected> expected, IEnumerable<TActual> actual, [InstantHandle] Func<TActual, TExpected, bool> predicate, string? message = null);
 
     /// <summary>
     /// Sequence should end with a particular sub-sequence, but didn't.
     /// </summary>
-    Exception DoesNotEndWith<TActual, TExpected>(IEnumerable<TExpected> expected, IEnumerable<TActual> actual, Func<TActual, TExpected, bool> predicate, string? message = null);
+    Exception DoesNotEndWith<TActual, TExpected>(IEnumerable<TExpected> expected, IEnumerable<TActual> actual, [InstantHandle] Func<TActual, TExpected, bool> predicate, string? message = null);
 
     /// <summary>
     /// Trees should match, but didn't.
     /// </summary>
-    Exception TreesDoNotMatch<TActual, TExpected>(IEnumerable<TestNode<TExpected>> expected, IEnumerable<TActual> actual, Func<TActual, IEnumerable<TActual>> getChildren, Func<object?, object?, bool> predicate, string? message = null);
+    Exception TreesDoNotMatch<TActual, TExpected>(IEnumerable<TestNode<TExpected>> expected, IEnumerable<TActual> actual, [InstantHandle] Func<TActual, IEnumerable<TActual>> getChildren, [InstantHandle] Func<object?, object?, bool> predicate, string? message = null);
 
     /// <summary>
     /// Function should throw an exception, but didn't.

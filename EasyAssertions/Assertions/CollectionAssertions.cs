@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.ObjectModel;
 using System.Diagnostics.CodeAnalysis;
+using JetBrains.Annotations;
 
 namespace EasyAssertions;
 
@@ -173,7 +174,7 @@ public static class CollectionAssertions
     /// <summary>
     /// Asserts that two sequences contain the same items in the same order, using a custom equality function.
     /// </summary>
-    public static Actual<IEnumerable<TActual>> ShouldMatch<TActual, TExpected>([NotNull] this IEnumerable<TActual>? actual, IEnumerable<TExpected> expected, Func<TActual, TExpected, bool> predicate, string? message = null)
+    public static Actual<IEnumerable<TActual>> ShouldMatch<TActual, TExpected>([NotNull] this IEnumerable<TActual>? actual, IEnumerable<TExpected> expected, [InstantHandle] Func<TActual, TExpected, bool> predicate, string? message = null)
     {
         if (expected == null) throw new ArgumentNullException(nameof(expected));
         if (predicate == null) throw new ArgumentNullException(nameof(predicate));
@@ -195,7 +196,7 @@ public static class CollectionAssertions
     /// <summary>
     /// Asserts that two sequences contain the same items in the same order, using a custom equality function.
     /// </summary>
-    public static Actual<IEnumerable<TActual>> ShouldMatch<TActual, TExpected>([NotNull] this IEnumerable<TActual>? actual, IEnumerable<TExpected> expected, Action<TActual, TExpected> assertion)
+    public static Actual<IEnumerable<TActual>> ShouldMatch<TActual, TExpected>([NotNull] this IEnumerable<TActual>? actual, IEnumerable<TExpected> expected, [InstantHandle] Action<TActual, TExpected> assertion)
     {
         if (expected == null) throw new ArgumentNullException(nameof(expected));
         if (assertion == null) throw new ArgumentNullException(nameof(assertion));
@@ -251,7 +252,7 @@ public static class CollectionAssertions
     /// <summary>
     /// Asserts that two sequences do not contain the same items in the same order, using a custom equality function.
     /// </summary>
-    public static Actual<IEnumerable<TActual>> ShouldNotMatch<TActual, TExpected>([NotNull] this IEnumerable<TActual>? actual, IEnumerable<TExpected> notExpected, Func<TActual, TExpected, bool> predicate, string? message = null)
+    public static Actual<IEnumerable<TActual>> ShouldNotMatch<TActual, TExpected>([NotNull] this IEnumerable<TActual>? actual, IEnumerable<TExpected> notExpected, [InstantHandle] Func<TActual, TExpected, bool> predicate, string? message = null)
     {
         if (notExpected == null) throw new ArgumentNullException(nameof(notExpected));
         if (predicate == null) throw new ArgumentNullException(nameof(predicate));
@@ -284,7 +285,7 @@ public static class CollectionAssertions
     /// <summary>
     /// Asserts that a sequence starts with another sub-sequence, using a custom equality function.
     /// </summary>
-    public static Actual<IEnumerable<TActual>> ShouldStartWith<TActual, TExpected>([NotNull] this IEnumerable<TActual>? actual, IEnumerable<TExpected> expectedStart, Func<TActual, TExpected, bool> predicate, string? message = null)
+    public static Actual<IEnumerable<TActual>> ShouldStartWith<TActual, TExpected>([NotNull] this IEnumerable<TActual>? actual, IEnumerable<TExpected> expectedStart, [InstantHandle] Func<TActual, TExpected, bool> predicate, string? message = null)
     {
         if (expectedStart == null) throw new ArgumentNullException(nameof(expectedStart));
         if (predicate == null) throw new ArgumentNullException(nameof(predicate));
@@ -317,7 +318,7 @@ public static class CollectionAssertions
     /// <summary>
     /// Asserts that a sequence ends with another sub-sequence, using a custom equality function.
     /// </summary>
-    public static Actual<IEnumerable<TActual>> ShouldEndWith<TActual, TExpected>([NotNull] this IEnumerable<TActual>? actual, IEnumerable<TExpected> expectedEnd, Func<TActual, TExpected, bool> predicate, string? message = null)
+    public static Actual<IEnumerable<TActual>> ShouldEndWith<TActual, TExpected>([NotNull] this IEnumerable<TActual>? actual, IEnumerable<TExpected> expectedEnd, [InstantHandle] Func<TActual, TExpected, bool> predicate, string? message = null)
     {
         if (expectedEnd == null) throw new ArgumentNullException(nameof(expectedEnd));
         if (predicate == null) throw new ArgumentNullException(nameof(predicate));
@@ -348,7 +349,7 @@ public static class CollectionAssertions
     /// <summary>
     /// Asserts that a sequence contains a specified element, using a custom equality function.
     /// </summary>
-    public static Actual<IEnumerable<TActual>> ShouldContain<TActual, TExpected>([NotNull] this IEnumerable<TActual>? actual, TExpected expected, Func<TActual, TExpected, bool> predicate, string? message = null)
+    public static Actual<IEnumerable<TActual>> ShouldContain<TActual, TExpected>([NotNull] this IEnumerable<TActual>? actual, TExpected expected, [InstantHandle] Func<TActual, TExpected, bool> predicate, string? message = null)
     {
         if (predicate == null) throw new ArgumentNullException(nameof(predicate));
 
@@ -390,7 +391,7 @@ public static class CollectionAssertions
     /// Asserts that a sequence contains all specified elements, in any order, using a custom equality function.
     /// If the expected sequence has duplicates, the actual sequence must have at least as many.
     /// </summary>
-    public static Actual<IEnumerable<TActual>> ShouldContainItems<TActual, TExpected>([NotNull] this IEnumerable<TActual>? actual, IEnumerable<TExpected> expected, Func<TActual, TExpected, bool> predicate, string? message = null)
+    public static Actual<IEnumerable<TActual>> ShouldContainItems<TActual, TExpected>([NotNull] this IEnumerable<TActual>? actual, IEnumerable<TExpected> expected, [InstantHandle] Func<TActual, TExpected, bool> predicate, string? message = null)
     {
         if (expected == null) throw new ArgumentNullException(nameof(expected));
         if (predicate == null) throw new ArgumentNullException(nameof(predicate));
@@ -432,7 +433,7 @@ public static class CollectionAssertions
     /// Asserts that all elements in a sequence are contained within another sequence, in any order, using a custom equality function.
     /// If the actual sequence has duplicates, the expected sequence must have at least as many.
     /// </summary>
-    public static Actual<IEnumerable<TActual>> ItemsShouldBeIn<TActual, TExpected>([NotNull] this IEnumerable<TActual>? actual, IEnumerable<TExpected> expectedSuperset, Func<TActual, TExpected, bool> predicate, string? message = null)
+    public static Actual<IEnumerable<TActual>> ItemsShouldBeIn<TActual, TExpected>([NotNull] this IEnumerable<TActual>? actual, IEnumerable<TExpected> expectedSuperset, [InstantHandle] Func<TActual, TExpected, bool> predicate, string? message = null)
     {
         if (expectedSuperset == null) throw new ArgumentNullException(nameof(expectedSuperset));
         if (predicate == null) throw new ArgumentNullException(nameof(predicate));
@@ -461,7 +462,7 @@ public static class CollectionAssertions
     /// <summary>
     /// Asserts that a sequence does not contain a specified element, using a custom equality function.
     /// </summary>
-    public static Actual<IEnumerable<TActual>> ShouldNotContain<TActual, TExpected>([NotNull] this IEnumerable<TActual>? actual, TExpected expectedToNotContain, Func<TActual, TExpected, bool> predicate, string? message = null)
+    public static Actual<IEnumerable<TActual>> ShouldNotContain<TActual, TExpected>([NotNull] this IEnumerable<TActual>? actual, TExpected expectedToNotContain, [InstantHandle] Func<TActual, TExpected, bool> predicate, string? message = null)
     {
         if (predicate == null) throw new ArgumentNullException(nameof(predicate));
 
@@ -501,7 +502,7 @@ public static class CollectionAssertions
     /// <summary>
     /// Asserts that a sequence does not contain any of the specified elements, using a custom equality function.
     /// </summary>
-    public static Actual<IEnumerable<TActual>> ShouldNotContainItems<TActual, TExpected>([NotNull] this IEnumerable<TActual>? actual, IEnumerable<TExpected> expectedToNotContain, Func<TActual, TExpected, bool> predicate, string? message = null)
+    public static Actual<IEnumerable<TActual>> ShouldNotContainItems<TActual, TExpected>([NotNull] this IEnumerable<TActual>? actual, IEnumerable<TExpected> expectedToNotContain, [InstantHandle] Func<TActual, TExpected, bool> predicate, string? message = null)
     {
         if (expectedToNotContain == null) throw new ArgumentNullException(nameof(expectedToNotContain));
         if (predicate == null) throw new ArgumentNullException(nameof(predicate));
@@ -534,7 +535,7 @@ public static class CollectionAssertions
     /// Asserts that a sequence only contains the specified elements, and nothing else, in any order, using a custom equality function.
     /// If the expected sequence has duplicates, the actual sequence must have the same amount.
     /// </summary>
-    public static Actual<IEnumerable<TActual>> ShouldOnlyContain<TActual, TExpected>([NotNull] this IEnumerable<TActual>? actual, IEnumerable<TExpected> expected, Func<TActual, TExpected, bool> predicate, string? message = null)
+    public static Actual<IEnumerable<TActual>> ShouldOnlyContain<TActual, TExpected>([NotNull] this IEnumerable<TActual>? actual, IEnumerable<TExpected> expected, [InstantHandle] Func<TActual, TExpected, bool> predicate, string? message = null)
     {
         if (expected == null) throw new ArgumentNullException(nameof(expected));
         if (predicate == null) throw new ArgumentNullException(nameof(predicate));
@@ -564,7 +565,7 @@ public static class CollectionAssertions
     /// <summary>
     /// Asserts that a sequence contains no duplicated elements, using a custom equality function.
     /// </summary>
-    public static Actual<IEnumerable<TActual>> ShouldBeDistinct<TActual>([NotNull] this IEnumerable<TActual>? actual, Func<TActual, TActual, bool> predicate, string? message = null)
+    public static Actual<IEnumerable<TActual>> ShouldBeDistinct<TActual>([NotNull] this IEnumerable<TActual>? actual, [InstantHandle] Func<TActual, TActual, bool> predicate, string? message = null)
     {
         return actual.RegisterNotNullAssertion(c => AssertDistinct(actual, predicate, message, c));
     }
@@ -631,7 +632,7 @@ public static class CollectionAssertions
     /// <summary>
     /// Asserts that a sequence of items satisfies a matched sequence of assertions.
     /// </summary>
-    public static Actual<IEnumerable<TItem>> ItemsSatisfy<TItem>([NotNull] this IEnumerable<TItem>? actual, params Action<TItem>[] assertions)
+    public static Actual<IEnumerable<TItem>> ItemsSatisfy<TItem>([NotNull] this IEnumerable<TItem>? actual, [InstantHandle] params Action<TItem>[] assertions)
     {
         if (assertions == null) throw new ArgumentNullException(nameof(assertions));
         if (assertions.Any(a => a == null)) throw new ArgumentException("Assertions can not be null", nameof(assertions));
@@ -653,7 +654,7 @@ public static class CollectionAssertions
     /// <summary>
     /// Asserts that all items in a sequence satisfy a specified assertion.
     /// </summary>
-    public static Actual<IEnumerable<TItem>> AllItemsSatisfy<TItem>([NotNull] this IEnumerable<TItem>? actual, Action<TItem> assertion)
+    public static Actual<IEnumerable<TItem>> AllItemsSatisfy<TItem>([NotNull] this IEnumerable<TItem>? actual, [InstantHandle] Action<TItem> assertion)
     {
         if (assertion == null) throw new ArgumentNullException(nameof(assertion));
 

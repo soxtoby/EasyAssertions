@@ -1,4 +1,5 @@
 ﻿using System.Collections;
+using JetBrains.Annotations;
 
 namespace EasyAssertions;
 
@@ -36,7 +37,7 @@ public class StandardTests
     /// <summary>
     /// Determines whether one sequence starts with the items in another sequence, in the same order.
     /// </summary>
-    public bool CollectionStartsWith(IEnumerable actual, IEnumerable expectedToStartWith, Func<object, object, bool> areEqual)
+    public bool CollectionStartsWith(IEnumerable actual, IEnumerable expectedToStartWith, [InstantHandle] Func<object, object, bool> areEqual)
     {
         using var bufferedActual = actual.Buffer();
         using var bufferedExpected = expectedToStartWith.Buffer();
@@ -48,7 +49,7 @@ public class StandardTests
     /// <summary>
     /// Determines whether one sequence ends with the items in another sequence, in the same order.
     /// </summary>
-    public bool CollectionEndsWith(IEnumerable actual, IEnumerable expectedToEndWith, Func<object, object, bool> areEqual)
+    public bool CollectionEndsWith(IEnumerable actual, IEnumerable expectedToEndWith, [InstantHandle] Func<object, object, bool> areEqual)
     {
         using var bufferedActual = actual.Buffer();
         using var bufferedExpected = expectedToEndWith.Buffer();
@@ -62,7 +63,7 @@ public class StandardTests
     /// <see cref="IEnumerable"/> items are compared recursively.
     /// Non-<c>IEnumerable</c> items are compared using the default equality comparer.
     /// </summary>
-    public bool CollectionsMatch(IEnumerable actual, IEnumerable expected, Func<object, object, bool> areEqual)
+    public bool CollectionsMatch(IEnumerable actual, IEnumerable expected, [InstantHandle] Func<object, object, bool> areEqual)
     {
         var actualEnumerator = actual.GetEnumerator();
         var expectedEnumerator = expected.GetEnumerator();
@@ -124,7 +125,7 @@ public class StandardTests
     /// <summary>
     /// Determines whether a sequence contains all of the items in another sequence, using a custom equality function.
     /// </summary>
-    public bool ContainsAllItems<TSuper, TSub>(IEnumerable<TSuper> superset, IEnumerable<TSub> subset, Func<TSuper, TSub, bool> predicate)
+    public bool ContainsAllItems<TSuper, TSub>(IEnumerable<TSuper> superset, IEnumerable<TSub> subset, [InstantHandle] Func<TSuper, TSub, bool> predicate)
     {
         var remainingInSuperset = superset.ToList();
 
@@ -156,7 +157,7 @@ public class StandardTests
     /// <summary>
     /// Determines whether a sequence contains any of the items in another sequence, using a custom equality function.
     /// </summary>
-    public bool ContainsAny<TActual, TExpected>(IEnumerable<TActual> actual, IEnumerable<TExpected> itemsToLookFor, Func<TActual, TExpected, bool> predicate)
+    public bool ContainsAny<TActual, TExpected>(IEnumerable<TActual> actual, IEnumerable<TExpected> itemsToLookFor, [InstantHandle] Func<TActual, TExpected, bool> predicate)
     {
         using var bufferedActual = actual.Buffer();
         using var bufferedItemsToLookFor = itemsToLookFor.Buffer();
@@ -171,7 +172,7 @@ public class StandardTests
     /// Determines whether a sequence contains all of the items in another sequence, and no other items, using a custom equality function.
     /// If the expected sequence has duplicates, the actual sequence must have the same amount.
     /// </summary>
-    public bool ContainsOnlyExpectedItems<TActual, TExpected>(IEnumerable<TActual> actual, IEnumerable<TExpected> expected, Func<TActual, TExpected, bool> predicate)
+    public bool ContainsOnlyExpectedItems<TActual, TExpected>(IEnumerable<TActual> actual, IEnumerable<TExpected> expected, [InstantHandle] Func<TActual, TExpected, bool> predicate)
     {
         var remainingActual = actual.ToList();
 
@@ -189,7 +190,7 @@ public class StandardTests
     /// <summary>
     /// Determines whether a sequence contains any items that are equivalent, using a custom equality function.
     /// </summary>
-    public bool ContainsDuplicate<T>(IEnumerable<T> items, Func<T, T, bool> predicate)
+    public bool ContainsDuplicate<T>(IEnumerable<T> items, [InstantHandle] Func<T, T, bool> predicate)
     {
         var itemList = items.ToList();
         while (itemList.Any())
@@ -207,7 +208,7 @@ public class StandardTests
     /// <summary>
     /// Determines whether two trees have the same structure and values.
     /// </summary>
-    public bool TreesMatch<TActual, TExpected>(IEnumerable<TActual> actualNodes, IEnumerable<TestNode<TExpected>> expectedNodes, Func<TActual, IEnumerable<TActual>> getChildren, Func<TActual, TExpected, bool> areEqual)
+    public bool TreesMatch<TActual, TExpected>(IEnumerable<TActual> actualNodes, IEnumerable<TestNode<TExpected>> expectedNodes, [InstantHandle] Func<TActual, IEnumerable<TActual>> getChildren, [InstantHandle] Func<TActual, TExpected, bool> areEqual)
     {
         return CollectionsMatch(actualNodes, expectedNodes, (a, e) =>
             {

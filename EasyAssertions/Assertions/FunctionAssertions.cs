@@ -1,4 +1,5 @@
 using System.Linq.Expressions;
+using JetBrains.Annotations;
 
 namespace EasyAssertions;
 
@@ -10,7 +11,7 @@ public static class Should
     /// <summary>
     /// Assert that a function will throw a particular type of exception.
     /// </summary>
-    public static ActualException<TException> Throw<TException>(Expression<Func<object?>> expression, string? message = null)
+    public static ActualException<TException> Throw<TException>([InstantHandle] Expression<Func<object?>> expression, string? message = null)
         where TException : Exception
     {
         return Test<TException>(expression, message, () => expression.Compile()());
@@ -19,7 +20,7 @@ public static class Should
     /// <summary>
     /// Assert that an action will throw a particular type of exception.
     /// </summary>
-    public static ActualException<TException> Throw<TException>(Expression<Action> expression, string? message = null)
+    public static ActualException<TException> Throw<TException>([InstantHandle] Expression<Action> expression, string? message = null)
         where TException : Exception
     {
         return Test<TException>(expression, message, expression.Compile());
@@ -28,7 +29,7 @@ public static class Should
     /// <summary>
     /// Assert that a function will throw an exception.
     /// </summary>
-    public static ActualException<Exception> Throw(Expression<Func<object?>> expression, string? message = null)
+    public static ActualException<Exception> Throw([InstantHandle] Expression<Func<object?>> expression, string? message = null)
     {
         return Test<Exception>(expression, message, () => expression.Compile()());
     }
@@ -36,7 +37,7 @@ public static class Should
     /// <summary>
     /// Assert that an action will throw an exception.
     /// </summary>
-    public static ActualException<Exception> Throw(Expression<Action> expression, string? message = null)
+    public static ActualException<Exception> Throw([InstantHandle] Expression<Action> expression, string? message = null)
     {
         return Test<Exception>(expression, message, expression.Compile());
     }

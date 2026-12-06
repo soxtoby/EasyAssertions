@@ -13,6 +13,7 @@ public static class MessageHelper
     const int SampleSize = 10;
     const int MaxStringWidth = 60;
     const int IdealArrowIndex = 20;
+    const string Ellipsis = "...";
     static readonly Regex NewCollectionPattern = new(@"^new.*\{.*\}", RegexOptions.Compiled);
     static readonly Regex MemberPattern = new(@"value\(.*?\)\.", RegexOptions.Compiled);
     static readonly Regex BoxingPattern = new(@"^Convert\((.*)\)$", RegexOptions.Compiled);
@@ -28,7 +29,11 @@ public static class MessageHelper
     /// </summary>
     public static string Expected(string expectedValue, string actualValue, int differenceIndex, string indent)
     {
-        return Expected(Snippet(expectedValue, actualValue, differenceIndex), indent);
+        var sourceExpression = ExpectedSourceIfDifferentToValue(expectedValue);
+        var value = Value(expectedValue, actualValue, differenceIndex);
+        return sourceExpression == null
+            ? value
+            : sourceExpression + indent + value;
     }
 
     /// <summary>
@@ -211,12 +216,12 @@ public static class MessageHelper
     /// </summary>
     public static string Arrow(string actualValue, string expectedValue, int failureIndex)
     {
-        var arrowIndex = failureIndex - SnippetStart(actualValue, expectedValue, failureIndex);
-        arrowIndex += actualValue
-            .Substring(0, arrowIndex)
-            .Count(Escapes.ContainsKey);
+        var snippetStart = SnippetStart(actualValue, expectedValue, failureIndex);
+        var prefix = snippetStart > 0 ? Ellipsis : string.Empty;
+        var firstVisibleIndex = snippetStart + prefix.Length;
+        var textBeforeArrow = prefix + StringEscape(actualValue.Substring(firstVisibleIndex, failureIndex - firstVisibleIndex));
 
-        return new string(' ', arrowIndex + 1) + '^';   // + 1 for the quotes wrapped around string values
+        return new string(' ', textBeforeArrow.Length + 1) + '^';   // + 1 for the quotes wrapped around string values
     }
 
     static string Snippet(string wholeString, string otherString, int failureIndex)
@@ -228,7 +233,7 @@ public static class MessageHelper
 
         if (fromIndex > 0)
         {
-            prefix = "...";
+            prefix = Ellipsis;
             snippetLength -= prefix.Length;
             fromIndex += prefix.Length;
         }
@@ -239,7 +244,7 @@ public static class MessageHelper
         }
         else
         {
-            suffix = "...";
+            suffix = Ellipsis;
             snippetLength -= suffix.Length;
         }
 

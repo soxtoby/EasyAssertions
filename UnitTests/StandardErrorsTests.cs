@@ -63,24 +63,28 @@ public class StandardErrorsTests
     public void NotEqual_SingleLineStrings()
     {
         var result = sut.NotEqual("acd", "abc").Message;
-        Assert.AreEqual(ActualExpression + NewLine
-            + "should be " + ExpectedExpression + NewLine
-            + "          \"acd\"" + NewLine
-            + "but was   \"abc\"" + NewLine
-            + "            ^" + NewLine
-            + "Difference at index 1.", result);
+        Assert.AreEqual($"""
+            {ActualExpression}
+            should be {ExpectedExpression}
+                      "acd"
+            but was   "abc"
+                        ^
+            Difference at index 1.
+            """.ReplaceLineEndings(), result);
     }
 
     [Test]
     public void StringsNotEqual_DifferenceOnLineTwo()
     {
         var result = sut.NotEqual("abc\ndfe", "abc\ndef").Message;
-        Assert.AreEqual(ActualExpression + NewLine
-            + "should be " + ExpectedExpression + NewLine
-            + "          \"abc\\ndfe\"" + NewLine
-            + "but was   \"abc\\ndef\"" + NewLine
-            + "                 ^" + NewLine
-            + "Difference at index 5.", result);
+        Assert.AreEqual($"""
+            {ActualExpression}
+            should be {ExpectedExpression}
+                      "abc\ndfe"
+            but was   "abc\ndef"
+                             ^
+            Difference at index 5.
+            """.ReplaceLineEndings(), result);
     }
 
     [Test]
@@ -88,12 +92,14 @@ public class StandardErrorsTests
     {
         var result = sut.NotEqual("0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz",
             "0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnpoqrstuvwxyz").Message;
-        Assert.AreEqual(ActualExpression + NewLine
-            + "should be " + ExpectedExpression + NewLine
-            + "          \"...fghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz\"" + NewLine
-            + "but was   \"...fghijklmnopqrstuvwxyz0123456789abcdefghijklmnpoqrstuvwxyz\"" + NewLine
-            + "                                                           ^" + NewLine
-            + "Difference at index 60.", result);
+        Assert.AreEqual($"""
+            {ActualExpression}
+            should be {ExpectedExpression}
+                      "...fghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz"
+            but was   "...fghijklmnopqrstuvwxyz0123456789abcdefghijklmnpoqrstuvwxyz"
+                                                                       ^
+            Difference at index 60.
+            """.ReplaceLineEndings(), result);
     }
 
     [Test]
@@ -101,12 +107,14 @@ public class StandardErrorsTests
     {
         var result = sut.NotEqual("0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz",
             "0123456789abdcefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz").Message;
-        Assert.AreEqual(ActualExpression + NewLine
-            + "should be " + ExpectedExpression + NewLine
-            + "          \"0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijk...\"" + NewLine
-            + "but was   \"0123456789abdcefghijklmnopqrstuvwxyz0123456789abcdefghijk...\"" + NewLine
-            + "                       ^" + NewLine
-            + "Difference at index 12.", result);
+        Assert.AreEqual($"""
+            {ActualExpression}
+            should be {ExpectedExpression}
+                      "0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijk..."
+            but was   "0123456789abdcefghijklmnopqrstuvwxyz0123456789abcdefghijk..."
+                                   ^
+            Difference at index 12.
+            """.ReplaceLineEndings(), result);
     }
 
     [Test]
@@ -114,12 +122,74 @@ public class StandardErrorsTests
     {
         var result = sut.NotEqual("0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789",
             "0123456789abcdefghijkmlnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789").Message;
-        Assert.AreEqual(ActualExpression + NewLine
-            + "should be " + ExpectedExpression + NewLine
-            + "          \"...456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijkl...\"" + NewLine
-            + "but was   \"...456789abcdefghijkmlnopqrstuvwxyz0123456789abcdefghijkl...\"" + NewLine
-            + "                               ^" + NewLine
-            + "Difference at index 21.", result);
+        Assert.AreEqual($"""
+            {ActualExpression}
+            should be {ExpectedExpression}
+                      "...456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijkl..."
+            but was   "...456789abcdefghijkmlnopqrstuvwxyz0123456789abcdefghijkl..."
+                                           ^
+            Difference at index 21.
+            """.ReplaceLineEndings(), result);
+    }
+
+    [Test]
+    public void StringsNotEqual_NewLineBeforeSnippet_ArrowPointsAtDifference()
+    {
+        var result = sut.NotEqual("\n123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz",
+            "\n123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnpoqrstuvwxyz").Message;
+        Assert.AreEqual($"""
+            {ActualExpression}
+            should be {ExpectedExpression}
+                      "...fghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz"
+            but was   "...fghijklmnopqrstuvwxyz0123456789abcdefghijklmnpoqrstuvwxyz"
+                                                                       ^
+            Difference at index 60.
+            """.ReplaceLineEndings(), result);
+    }
+
+    [Test]
+    public void StringsNotEqual_NewLineHiddenByEllipsis_ArrowPointsAtDifference()
+    {
+        var result = sut.NotEqual("0123456789abc\nefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz",
+            "0123456789abc\nefghijklmnopqrstuvwxyz0123456789abcdefghijklmnpoqrstuvwxyz").Message;
+        Assert.AreEqual($"""
+            {ActualExpression}
+            should be {ExpectedExpression}
+                      "...fghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz"
+            but was   "...fghijklmnopqrstuvwxyz0123456789abcdefghijklmnpoqrstuvwxyz"
+                                                                       ^
+            Difference at index 60.
+            """.ReplaceLineEndings(), result);
+    }
+
+    [Test]
+    public void StringsNotEqual_NewLineInSnippetBeforeDifference_ArrowPointsAtDifference()
+    {
+        var result = sut.NotEqual("0123456789abcdefghijklmnopqrstuvwxyz0123456789abcd\nfghijklmnopqrstuvwxyz",
+            "0123456789abcdefghijklmnopqrstuvwxyz0123456789abcd\nfghijklmnpoqrstuvwxyz").Message;
+        Assert.AreEqual($"""
+            {ActualExpression}
+            should be {ExpectedExpression}
+                      "...fghijklmnopqrstuvwxyz0123456789abcd\nfghijklmnopqrstuvwxyz"
+            but was   "...fghijklmnopqrstuvwxyz0123456789abcd\nfghijklmnpoqrstuvwxyz"
+                                                                        ^
+            Difference at index 60.
+            """.ReplaceLineEndings(), result);
+    }
+
+    [Test]
+    public void StringsNotEqual_NewLineLengthensSnippet_ExpectedSnippetMatchesActualSnippet()
+    {
+        var result = sut.NotEqual("012\n456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz",
+            "012\n465789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz").Message;
+        Assert.AreEqual($"""
+            {ActualExpression}
+            should be {ExpectedExpression}
+                      "012\n456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijk..."
+            but was   "012\n465789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijk..."
+                             ^
+            Difference at index 5.
+            """.ReplaceLineEndings(), result);
     }
 
     [Test]
@@ -128,35 +198,41 @@ public class StandardErrorsTests
         expressionProvider.GetExpectedExpression().Returns("@\"acd\"");
 
         var result = sut.NotEqual("acd", "abc").Message;
-        Assert.AreEqual(ActualExpression + NewLine
-            + "should be \"acd\"" + NewLine
-            + "but was   \"abc\"" + NewLine
-            + "            ^" + NewLine
-            + "Difference at index 1.", result);
+        Assert.AreEqual($"""
+            {ActualExpression}
+            should be "acd"
+            but was   "abc"
+                        ^
+            Difference at index 1.
+            """.ReplaceLineEndings(), result);
     }
 
     [Test]
     public void StringsNotEqual_ActualShorterThanExpected()
     {
         var result = sut.NotEqual("ab", "a").Message;
-        Assert.AreEqual(ActualExpression + NewLine
-            + "should be " + ExpectedExpression + NewLine
-            + "          \"ab\"" + NewLine
-            + "but was   \"a\"" + NewLine
-            + "            ^" + NewLine
-            + "Difference at index 1.", result);
+        Assert.AreEqual($"""
+            {ActualExpression}
+            should be {ExpectedExpression}
+                      "ab"
+            but was   "a"
+                        ^
+            Difference at index 1.
+            """.ReplaceLineEndings(), result);
     }
 
     [Test]
     public void StringsNotEqual_ActualLongerThanExpected()
     {
         var result = sut.NotEqual("a", "ab").Message;
-        Assert.AreEqual(ActualExpression + NewLine
-            + "should be " + ExpectedExpression + NewLine
-            + "          \"a\"" + NewLine
-            + "but was   \"ab\"" + NewLine
-            + "            ^" + NewLine
-            + "Difference at index 1.", result);
+        Assert.AreEqual($"""
+            {ActualExpression}
+            should be {ExpectedExpression}
+                      "a"
+            but was   "ab"
+                        ^
+            Difference at index 1.
+            """.ReplaceLineEndings(), result);
     }
 
     [Test]
@@ -167,24 +243,28 @@ public class StandardErrorsTests
 
         var result = sut.NotEqual(expected, actual).Message;
 
-        Assert.AreEqual(ActualExpression + NewLine
-            + "should be " + ExpectedExpression + NewLine
-            + "          \"...fghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz\"" + NewLine
-            + "but was   \"...fghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxy\"" + NewLine
-            + "                                                                      ^" + NewLine
-            + "Difference at index 71.", result);
+        Assert.AreEqual($"""
+            {ActualExpression}
+            should be {ExpectedExpression}
+                      "...fghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz"
+            but was   "...fghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxy"
+                                                                                  ^
+            Difference at index 71.
+            """.ReplaceLineEndings(), result);
     }
 
     [Test]
     public void StringsNotEqual_CaseInsensitive_DifferenceIgnoresCase()
     {
         var result = sut.NotEqual("abc", "Acb", Case.Insensitive).Message;
-        Assert.AreEqual(ActualExpression + NewLine
-            + "should be " + ExpectedExpression + NewLine
-            + "          \"abc\"" + NewLine
-            + "but was   \"Acb\"" + NewLine
-            + "            ^" + NewLine
-            + "Difference at index 1.", result);
+        Assert.AreEqual($"""
+            {ActualExpression}
+            should be {ExpectedExpression}
+                      "abc"
+            but was   "Acb"
+                        ^
+            Difference at index 1.
+            """.ReplaceLineEndings(), result);
     }
 
     [Test]
@@ -1113,12 +1193,14 @@ foo", result);
     {
         var result = sut.Contains("bar", "foobarbaz").Message;
 
-        Assert.AreEqual(ActualExpression + NewLine
-            + "shouldn't contain " + ExpectedExpression + NewLine
-            + "                  \"bar\"" + NewLine
-            + "but was           \"foobarbaz\"" + NewLine
-            + "                      ^" + NewLine
-            + "Match at index 3.", result);
+        Assert.AreEqual($"""
+            {ActualExpression}
+            shouldn't contain {ExpectedExpression}
+                              "bar"
+            but was           "foobarbaz"
+                                  ^
+            Match at index 3.
+            """.ReplaceLineEndings(), result);
     }
 
     [Test]

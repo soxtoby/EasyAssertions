@@ -5,6 +5,7 @@
 ### Fixed
 - `Should.Throw` accepts functions that return nullable values without a nullability warning. Explicitly typed `Expression<Func<object>>` variables passed to it now get a CS8620 warning; declare them as `Expression<Func<object?>>` instead.
 - ReSharper and Rider no longer give false closure warnings, such as "Access to modified closure", for lambdas passed to `Should.Throw`, custom equality predicates, item assertions like `AllItemsSatisfy`, tree `getChildren` functions, and the callbacks taken by `StandardTests` and `IStandardErrors`. They're now marked `[InstantHandle]`.
+- In failure messages that show a snippet of a long string, such as from `ShouldBe` and `ShouldNotContain`, the `^` lines up with the character it marks, and the expected snippet is no longer cut short, when the string contains line breaks.
 
 ## v4.0.2
 

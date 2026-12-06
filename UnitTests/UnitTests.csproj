@@ -5,7 +5,7 @@
     <IsPackable>false</IsPackable>
     <AssemblyName>EasyAssertions.UnitTests</AssemblyName>
     <RootNamespace>EasyAssertions.UnitTests</RootNamespace>
-    <LangVersion>10</LangVersion>
+    <LangVersion>11</LangVersion>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>

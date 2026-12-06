@@ -52,7 +52,7 @@ public class FunctionAssertionTests : AssertionTests
     [Test]
     public void FuncShouldThrowType_DoesNotThrow_FailsWithNoExceptionMessage()
     {
-        Expression<Func<object>> noThrow = () => "".Length;
+        Expression<Func<object?>> noThrow = () => "".Length;
         Error.NoException(typeof(Exception), noThrow, "foo").Returns(ExpectedException);
 
         AssertThrowsExpectedError(() =>
@@ -92,7 +92,7 @@ public class FunctionAssertionTests : AssertionTests
     [Test]
     public void FuncShouldThrow_DoesNotThrow_FailsWithNoExceptionMessage()
     {
-        Expression<Func<object>> noThrow = () => "".Length;
+        Expression<Func<object?>> noThrow = () => "".Length;
         Error.NoException(typeof(Exception), noThrow, "foo").Returns(ExpectedException);
 
         AssertThrowsExpectedError(() =>
@@ -108,7 +108,7 @@ public class FunctionAssertionTests : AssertionTests
             this.exception = exception;
         }
 
-        public object ThrowingProperty
+        public object? ThrowingProperty
         {
             get { throw exception; }
         }

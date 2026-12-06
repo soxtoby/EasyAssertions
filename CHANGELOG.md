@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Fixed
+- `Should.Throw` accepts functions that return nullable values without a nullability warning. Explicitly typed `Expression<Func<object>>` variables passed to it now get a CS8620 warning; declare them as `Expression<Func<object?>>` instead.
+
 ## v4.0.2
 
 ### Fixed
